@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.venv/
+.venv-ai/
+__pycache__/
+*.pyc
+# Runtime data: the trace store (SQLite) and the JSONL span log.
+# Created on first run; never committed (they hold your test traces).
+data/
+*.db
+*.log

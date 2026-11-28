@@ -1,0 +1,31 @@
+{
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@opentelemetry/api": "^1.10.0",
+    "@opentelemetry/sdk-node": "^0.301.0",
+    "@opentelemetry/sdk-trace-base": "^2.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.0"
+  },
+  "description": "MicroLens \u2014 AI root-cause copilot across 3 NestJS microservices (Week 1 starter: services + tracing + failure injection)",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  },
+  "name": "microlens",
+  "private": true,
+  "scripts": {
+    "dev:gateway": "tsx --tsconfig apps/gateway/tsconfig.json watch apps/gateway/src/main.ts",
+    "dev:inventory": "tsx --tsconfig apps/inventory-service/tsconfig.json watch apps/inventory-service/src/main.ts",
+    "dev:orders": "tsx --tsconfig apps/orders-service/tsconfig.json watch apps/orders-service/src/main.ts",
+    "dev:payments": "tsx --tsconfig apps/payments-service/tsconfig.json watch apps/payments-service/src/main.ts",
+    "dev:all": "bash scripts/dev-all.sh",
+    "check": "bash scripts/check-all.sh",
+    "smoke": "bash scripts/smoke.sh",
+    "typecheck": "tsc -p apps/gateway/tsconfig.json --noEmit && tsc -p apps/orders-service/tsconfig.json --noEmit && tsc -p apps/payments-service/tsconfig.json --noEmit && tsc -p apps/inventory-service/tsconfig.json --noEmit"
+  },
+  "version": "0.1.0"
+}

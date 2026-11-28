@@ -1,0 +1,185 @@
+{
+  "total": 10,
+  "service_correct": 10,
+  "incident_first_correct": 10,
+  "evidence_correct": 10,
+  "fully_passed": 10,
+  "llm_used_any": false,
+  "rows": [
+    {
+      "case": "payments-timeout (INC-001, spans)",
+      "expected_service": "payments",
+      "expected_incident": "INC-001",
+      "got_service": "payments",
+      "retrieved_incident_ids": [
+        "INC-001"
+      ],
+      "evidence_span_ids": [
+        "span-pay-1"
+      ],
+      "confidence": 0.9,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "inventory-stale (INC-002, spans)",
+      "expected_service": "inventory",
+      "expected_incident": "INC-002",
+      "got_service": "inventory",
+      "retrieved_incident_ids": [
+        "INC-002"
+      ],
+      "evidence_span_ids": [
+        "span-inv-1"
+      ],
+      "confidence": 0.9,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "orders-db-slow (INC-003, spans)",
+      "expected_service": "orders",
+      "expected_incident": "INC-003",
+      "got_service": "orders",
+      "retrieved_incident_ids": [
+        "INC-003"
+      ],
+      "evidence_span_ids": [
+        "span-ord-1"
+      ],
+      "confidence": 0.9,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "gateway 502, no downstream error (INC-004, spans all ok)",
+      "expected_service": "gateway",
+      "expected_incident": "INC-004",
+      "got_service": "gateway",
+      "retrieved_incident_ids": [
+        "INC-004"
+      ],
+      "evidence_span_ids": [],
+      "confidence": 0.75,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "payments double charge (INC-005, spans)",
+      "expected_service": "payments",
+      "expected_incident": "INC-005",
+      "got_service": "payments",
+      "retrieved_incident_ids": [
+        "INC-005"
+      ],
+      "evidence_span_ids": [
+        "span-pay-3",
+        "span-pay-4"
+      ],
+      "confidence": 0.9,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "inventory reservation lost after restart (INC-006, spans)",
+      "expected_service": "inventory",
+      "expected_incident": "INC-006",
+      "got_service": "inventory",
+      "retrieved_incident_ids": [
+        "INC-006"
+      ],
+      "evidence_span_ids": [
+        "span-inv-3"
+      ],
+      "confidence": 0.9,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "order succeeds, payment never attempted (INC-007, gateway report)",
+      "expected_service": "gateway",
+      "expected_incident": "INC-007",
+      "got_service": "gateway",
+      "retrieved_incident_ids": [
+        "INC-007"
+      ],
+      "evidence_span_ids": [],
+      "confidence": 0.75,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "trace ids differ across services (INC-008, gateway report)",
+      "expected_service": "gateway",
+      "expected_incident": "INC-008",
+      "got_service": "gateway",
+      "retrieved_incident_ids": [
+        "INC-008"
+      ],
+      "evidence_span_ids": [],
+      "confidence": 0.75,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "payments slow at peak, pool exhausted (INC-009, spans)",
+      "expected_service": "payments",
+      "expected_incident": "INC-009",
+      "got_service": "payments",
+      "retrieved_incident_ids": [
+        "INC-009"
+      ],
+      "evidence_span_ids": [
+        "span-pay-5"
+      ],
+      "confidence": 0.9,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    },
+    {
+      "case": "inventory race, negative stock (INC-010, spans)",
+      "expected_service": "inventory",
+      "expected_incident": "INC-010",
+      "got_service": "inventory",
+      "retrieved_incident_ids": [
+        "INC-010"
+      ],
+      "evidence_span_ids": [
+        "span-inv-4"
+      ],
+      "confidence": 0.9,
+      "llm_used": false,
+      "service_ok": true,
+      "incident_ok": true,
+      "evidence_ok": true,
+      "passed": true
+    }
+  ]
+}

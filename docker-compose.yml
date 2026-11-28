@@ -1,0 +1,22 @@
+# MicroLens — infrastructure only (Week 1).
+# The 4 NestJS apps run locally with `npm run dev:*` (tsx watch).
+# Compose provides Postgres+pgvector (Week 2 retrieval) and Redis.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: microlens
+      POSTGRES_PASSWORD: microlens
+      POSTGRES_DB: microlens
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:

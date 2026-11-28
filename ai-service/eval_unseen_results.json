@@ -1,0 +1,108 @@
+{
+  "total": 5,
+  "service_correct": 5,
+  "evidence_correct": 5,
+  "cause_grounded": 0,
+  "fully_passed": 5,
+  "llm_used_any": false,
+  "reading": "Unseen failures: the service names the right service and cites the right spans, but the quoted cause comes from the closest same-service runbook, which describes a different failure mode. Because of that, a runbook match that shares no keyword with the error text is capped at 0.6 confidence with a warning in the cause text \u2014 the service says it is unsure instead of quoting a wrong cause at 0.9. Do NOT quote this eval as accuracy \u2014 it shows the runbook path's limit on failures it has never seen. An LLM step (app/llm.py) can write a better cause from the error text when a free key is configured.",
+  "rows": [
+    {
+      "case": "payments rate-limited 429 (NEW)",
+      "expected_service": "payments",
+      "got_service": "payments",
+      "retrieved_incident_ids": [
+        "INC-005"
+      ],
+      "evidence_span_ids": [
+        "span-pay-9"
+      ],
+      "confidence": 0.6,
+      "llm_used": false,
+      "service_ok": true,
+      "evidence_ok": true,
+      "cause_grounded": false,
+      "passed": true,
+      "note": "No seed incident is a 429/rate-limit; INC-001 (timeout) is the closest payments runbook.",
+      "likely_cause": "gateway retried a timed-out charge without an idempotency key, and the first charge had actually succeeded [Closest runbook for payments; this exact failure mode is not in the seed data \u2014 verify before acting.]"
+    },
+    {
+      "case": "inventory DB connection refused (NEW)",
+      "expected_service": "inventory",
+      "got_service": "inventory",
+      "retrieved_incident_ids": [
+        "INC-010"
+      ],
+      "evidence_span_ids": [
+        "span-inv-9"
+      ],
+      "confidence": 0.6,
+      "llm_used": false,
+      "service_ok": true,
+      "evidence_ok": true,
+      "cause_grounded": false,
+      "passed": true,
+      "note": "No seed incident is a DB connection failure; INC-002 (stale cache) is the closest inventory runbook.",
+      "likely_cause": "check-then-reserve race: both requests read stock=1 before either writes [Closest runbook for inventory; this exact failure mode is not in the seed data \u2014 verify before acting.]"
+    },
+    {
+      "case": "orders 503 service unavailable (NEW)",
+      "expected_service": "orders",
+      "got_service": "orders",
+      "retrieved_incident_ids": [
+        "INC-003"
+      ],
+      "evidence_span_ids": [
+        "span-ord-9"
+      ],
+      "confidence": 0.6,
+      "llm_used": false,
+      "service_ok": true,
+      "evidence_ok": true,
+      "cause_grounded": false,
+      "passed": true,
+      "note": "No seed incident is a 503; INC-003 (db slow) is the closest orders runbook.",
+      "likely_cause": "full table scan on the orders table after a query change; missing index on customer_id [Closest runbook for orders; this exact failure mode is not in the seed data \u2014 verify before acting.]"
+    },
+    {
+      "case": "inventory deadlock on reserve (NEW)",
+      "expected_service": "inventory",
+      "got_service": "inventory",
+      "retrieved_incident_ids": [
+        "INC-010"
+      ],
+      "evidence_span_ids": [
+        "span-inv-10"
+      ],
+      "confidence": 0.6,
+      "llm_used": false,
+      "service_ok": true,
+      "evidence_ok": true,
+      "cause_grounded": false,
+      "passed": true,
+      "note": "No seed incident is a deadlock; INC-010 (race/negative stock) is the closest inventory runbook.",
+      "likely_cause": "check-then-reserve race: both requests read stock=1 before either writes [Closest runbook for inventory; this exact failure mode is not in the seed data \u2014 verify before acting.]"
+    },
+    {
+      "case": "unknown service notifications webhook timeout (NEW)",
+      "expected_service": "notifications",
+      "got_service": "notifications",
+      "retrieved_incident_ids": [
+        "INC-001",
+        "INC-003",
+        "INC-004"
+      ],
+      "evidence_span_ids": [
+        "span-not-1"
+      ],
+      "confidence": 0.4,
+      "llm_used": false,
+      "service_ok": true,
+      "evidence_ok": true,
+      "cause_grounded": false,
+      "passed": true,
+      "note": "No seed incident involves notifications at all; the service is named from the evidence alone.",
+      "likely_cause": "notifications failed, but no past incident in the seed data matches this failure closely enough to cite a cause."
+    }
+  ]
+}
