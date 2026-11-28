@@ -13,6 +13,17 @@ const AI_SERVICE_URL = process.env.AI_SERVICE_URL ?? 'http://localhost:8000';
 // Week 2 can move this to Redis so the AI service can read it too.
 const failures = new Map<string, string>();
 
+// The only failure modes the downstream services act on. Each service
+// checks one exact string (payments: "timeout", inventory: "stale",
+// orders: "db-slow"); anything else silently does nothing, so a typo
+// used to look like a successful injection while the order completed.
+// Unknown target/mode pairs are rejected with 400 instead.
+const VALID_FAILURES: Record<string, string> = {
+  payments: 'timeout',
+  inventory: 'stale',
+  orders: 'db-slow',
+};
+
 /** Best-effort failure report to the AI service's trace store
  * (POST /traces). The 502 must never wait on it: 1s cap, all errors
  * swallowed. Without this, POST /diagnose {trace_id} alone cannot
@@ -68,6 +79,16 @@ export class AppController {
   inject(@Body() body: { target: string; mode: string }) {
     if (!body?.target || !body?.mode) {
       throw new HttpException({ error: 'need {target, mode}' }, HttpStatus.BAD_REQUEST);
+    }
+    const expected = VALID_FAILURES[body.target];
+    if (expected === undefined || body.mode !== expected) {
+      throw new HttpException(
+        {
+          error: `unknown failure ${body.target}:${body.mode}`,
+          valid: Object.entries(VALID_FAILURES).map(([target, mode]) => ({ target, mode })),
+        },
+        HttpStatus.BAD_REQUEST,
+      );
     }
     failures.set(body.target, body.mode);
     return { injected: { target: body.target, mode: body.mode } };

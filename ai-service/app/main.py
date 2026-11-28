@@ -27,9 +27,33 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from . import store
+from .dotenv import load_dotenv, llm_keys_present
 from .graph import diagnose_trace
 
+# Load .env (project root, cwd, or ai-service/) into the environment
+# before anything reads a key. Exported variables always win over
+# .env, and a missing .env is a no-op. This runs at import so both
+# uvicorn and the MCP server (which imports this module's graph)
+# see the keys.
+load_dotenv()
+
 app = FastAPI(title="MicroLens AI service", version="0.4.0")
+
+
+@app.on_event("startup")
+def _log_llm_mode():
+    keys = llm_keys_present()
+    if keys:
+        print(f"MicroLens AI service: LLM enabled via {', '.join(keys)}", flush=True)
+    else:
+        print(
+            "MicroLens AI service: no LLM key found "
+            "(GEMINI_API_KEY / NVIDIA_API_KEY / GROQ_API_KEY) — "
+            "running in runbook mode (llm_used: false). "
+            "Copy .env.example to .env and set a key, or export one, "
+            "to enable live LLM diagnosis.",
+            flush=True,
+        )
 
 
 class SpanIn(BaseModel):

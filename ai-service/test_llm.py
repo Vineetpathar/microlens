@@ -28,6 +28,8 @@ _tmp = tempfile.mkdtemp(prefix="microlens-test-llm-")
 os.environ["MICROLENS_TRACE_DB"] = os.path.join(_tmp, "traces.db")
 os.environ["MICROLENS_SPAN_LOG"] = os.path.join(_tmp, "spans.jsonl")
 
+# Tests must not pick up a real key from a developer's .env file.
+os.environ["MICROLENS_NO_DOTENV"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import httpx

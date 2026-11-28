@@ -109,6 +109,14 @@ def correlate(state: DiagnosisState) -> DiagnosisState:
 
 def retrieve(state: DiagnosisState) -> DiagnosisState:
     trace = state["trace"]
+    # No evidence to retrieve against (no service, no error, no spans):
+    # return nothing instead of the top-3 incidents by default. An
+    # unknown trace_id must not come back citing unrelated runbooks.
+    if (not state.get("correlated_service") and not trace.get("error")
+            and not trace.get("spans")):
+        state["retrieved"] = []
+        state["retrieval_source"] = "none"
+        return state
     query_parts = [
         state.get("correlated_service") or "",
         trace.get("error") or "",
@@ -225,7 +233,9 @@ def diagnose(state: DiagnosisState) -> DiagnosisState:
             "failingService from its 502 response."
         )
         confidence = 0.2
-        retrieved_ids = [r["id"] for r in retrieved]
+        # No service could be identified, so there is nothing to cite:
+        # an unknown trace must not come back quoting INC-001/002/003.
+        retrieved_ids = []
 
     state["diagnosis"] = {
         "trace_id": state["trace_id"],

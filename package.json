@@ -17,6 +17,10 @@
   },
   "name": "microlens",
   "private": true,
+  "engines": {
+    "node": ">=18",
+    "npm": ">=9"
+  },
   "scripts": {
     "dev:gateway": "tsx --tsconfig apps/gateway/tsconfig.json watch apps/gateway/src/main.ts",
     "dev:inventory": "tsx --tsconfig apps/inventory-service/tsconfig.json watch apps/inventory-service/src/main.ts",

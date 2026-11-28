@@ -5,15 +5,29 @@ FastAPI + LangGraph service names the failing service, cites the
 trace evidence, and suggests a fix from a past incident — in a
 React demo page you can click through in a minute.
 
-## Ship status — 2026-11-21
+## Ship status — 2026-11-29
 
 **Works, verified by `bash scripts/check-all.sh` (see "Checks" below):**
 typecheck for all 4 NestJS apps, smoke test (happy path + payments
 timeout → 502), `test_diagnose.py` 5/5, `test_llm.py` (Gemini +
-NVIDIA/Groq fallback chain, all mocked), `test_store.py` (trace
-store), `test_pgvector.py` (keyword fallback + mocked pgvector),
+NVIDIA/Groq fallback chain, all mocked), `test_mcp.py` (MCP server,
+4 checks), `test_store.py` (trace store), `test_dotenv.py` (.env
+loader), `test_pgvector.py` (keyword fallback + mocked pgvector),
 `eval_10.py` 10/10, `eval_unseen.py` 5/5 on service+evidence, web
 production build (30 modules).
+
+**Fixed 2026-11-29 (from a local re-test):**
+- Unknown trace no longer cites unrelated incidents — `POST
+  /diagnose` with no evidence returns `retrieved_incident_ids: []`
+  at confidence 0.2.
+- `POST /inject-failure` now validates target+mode and returns 400
+  for anything other than payments:timeout, inventory:stale,
+  orders:db-slow.
+- Port checks in `dev-all.sh` / `smoke.sh` now fall back to `lsof`
+  / `netstat` when `ss` is not available (macOS).
+- The AI service now loads `.env` on startup (see
+  `ai-service/app/dotenv.py`) and logs a clear warning when no LLM
+  key is set; exported variables still win over `.env`.
 
 **What changed in this run (2026-11-21):**
 - Trace store added — `POST /diagnose {"trace_id": ...}` alone now
@@ -69,9 +83,8 @@ production build (30 modules).
   only — no live LLM success is claimed.
 - The 60–90s demo recording. The script is ready at
   `../microlens-demo-script.md` (~75s, about a 10-minute job).
-  Note: that script still describes the old live-inject behaviour
-  (0.75, no span IDs); live inject now cites real span IDs at 0.9,
-  so read the script with that in mind.
+  It was revised 2026-11-21 and describes the current live-inject
+  behaviour: live inject cites a real span ID at confidence 0.9.
 - No Postgres in this environment (Docker is not installed here), so
   the pgvector path is tested with a fake connection only — not
   against a live database. Run `python ai-service/seed_pgvector.py`
@@ -209,7 +222,10 @@ tiers with no credit card; limits and model lists rotate, so check
 the provider page. The model writes only the cause + fix for the
 already-correlated service, constrained to the same structured JSON,
 confidence clamped to 0.9. No key is stored anywhere in this repo —
-nothing here auto-loads a `.env` file, so export keys per shell.
+copy `.env.example` to `.env` and set a key there (the AI service
+loads `.env` on startup, exported variables win), or export a key
+per shell. The NestJS services need no keys: their service URLs
+have localhost defaults and are set by environment variables only.
 See `ai-service/app/llm.py` and `ai-service/test_llm.py` (mocked).
 
 ## Retrieval: keyword vs pgvector
@@ -282,7 +298,9 @@ npm run smoke          # boots all four apps, happy path + payments
                        # timeout, asserts the 502 names payments
 .venv-ai/bin/python ai-service/test_diagnose.py
 .venv-ai/bin/python ai-service/test_llm.py
+.venv-ai/bin/python ai-service/test_mcp.py
 .venv-ai/bin/python ai-service/test_store.py
+.venv-ai/bin/python ai-service/test_dotenv.py
 .venv-ai/bin/python ai-service/test_pgvector.py
 .venv-ai/bin/python ai-service/eval_10.py
 .venv-ai/bin/python ai-service/eval_unseen.py

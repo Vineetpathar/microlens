@@ -24,6 +24,8 @@ os.environ["MICROLENS_SPAN_LOG"] = os.path.join(_tmp, "spans.jsonl")
 for _key in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY", "DATABASE_URL"):
     os.environ.pop(_key, None)
 
+# Tests must not pick up a real key from a developer's .env file.
+os.environ["MICROLENS_NO_DOTENV"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fastapi.testclient import TestClient

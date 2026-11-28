@@ -25,6 +25,8 @@ for _key in ("GEMINI_API_KEY", "NVIDIA_API_KEY", "GROQ_API_KEY"):
     os.environ.pop(_key, None)
 os.environ.pop("DATABASE_URL", None)
 
+# Tests must not pick up a real key from a developer's .env file.
+os.environ["MICROLENS_NO_DOTENV"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from app import retrieval

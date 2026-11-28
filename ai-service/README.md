@@ -123,9 +123,10 @@ AI Studio), NVIDIA NIM (`NVIDIA_API_KEY`,
 OpenAI-compatible calls ask for `response_format: {"type":
 "json_object"}` and retry once without it on a 400; fenced
 ```json blocks are stripped. The model's confidence is clamped to
-0.9. No key is stored anywhere in this repo; nothing here
-auto-loads a `.env` file, so export keys per shell. Tests are
-mocked — **no live LLM call has been made yet**.
+0.9. No key is stored anywhere in this repo; copy `.env.example`
+to `.env` and set a key there (loaded on startup by
+`app/dotenv.py`, exported variables win), or export a key per
+shell. Tests are mocked — **no live LLM call has been made yet**.
 
 ### Retrieval (`app/retrieval.py`, `app/pgvector_retrieval.py`)
 

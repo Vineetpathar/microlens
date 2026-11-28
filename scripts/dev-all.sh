@@ -33,10 +33,38 @@ trap cleanup EXIT INT TERM
 need() { command -v "$1" >/dev/null 2>&1 || { echo "Missing: $1" >&2; exit 1; }; }
 need node; need npm; need python3
 
-for port in 3000 3001 3002 3003 8000 5173; do
-  if ss -ltn 2>/dev/null | grep -q ":$port "; then
-    echo "FAILED: port $port is already in use — a stale MicroLens process is still running:" >&2
+# Port check, cross-platform: `ss` is Linux-only, so fall back to
+# `lsof` (macOS) then `netstat`. Without a checker the test silently
+# passes and a stale process masquerades as a fresh one, so if none
+# of the three exists, fail loudly instead of guessing.
+port_in_use() {
+  local port="$1"
+  if command -v ss >/dev/null 2>&1; then
+    ss -ltn 2>/dev/null | grep -q ":$port "
+  elif command -v lsof >/dev/null 2>&1; then
+    lsof -iTCP:"$port" -sTCP:LISTEN -t >/dev/null 2>&1
+  elif command -v netstat >/dev/null 2>&1; then
+    netstat -ltn 2>/dev/null | grep -q ":$port "
+  else
+    echo "FAILED: no ss, lsof or netstat available to check port $port" >&2
+    exit 1
+  fi
+}
+port_listeners() {
+  local port="$1"
+  if command -v ss >/dev/null 2>&1; then
     ss -ltnp 2>/dev/null | grep ":$port " >&2
+  elif command -v lsof >/dev/null 2>&1; then
+    lsof -iTCP:"$port" -sTCP:LISTEN >&2
+  elif command -v netstat >/dev/null 2>&1; then
+    netstat -ltnp 2>/dev/null | grep ":$port " >&2
+  fi
+}
+
+for port in 3000 3001 3002 3003 8000 5173; do
+  if port_in_use "$port"; then
+    echo "FAILED: port $port is already in use — a stale MicroLens process is still running:" >&2
+    port_listeners "$port"
     echo "Kill it first (kill the PID above), then re-run." >&2
     exit 1
   fi

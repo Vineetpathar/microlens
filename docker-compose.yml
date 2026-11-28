@@ -6,7 +6,8 @@ services:
     image: pgvector/pgvector:pg16
     environment:
       POSTGRES_USER: microlens
-      POSTGRES_PASSWORD: microlens
+      # Local-dev default only; set POSTGRES_PASSWORD in .env to override.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-microlens}
       POSTGRES_DB: microlens
     ports:
       - "5432:5432"

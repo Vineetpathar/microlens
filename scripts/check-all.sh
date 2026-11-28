@@ -26,6 +26,7 @@ echo "== test_diagnose =="; .venv-ai/bin/python ai-service/test_diagnose.py || f
 echo "== test_llm =="; .venv-ai/bin/python ai-service/test_llm.py || fail test_llm
 echo "== test_mcp =="; .venv-ai/bin/python ai-service/test_mcp.py || fail test_mcp
 echo "== test_store =="; .venv-ai/bin/python ai-service/test_store.py || fail test_store
+echo "== test_dotenv =="; .venv-ai/bin/python ai-service/test_dotenv.py || fail test_dotenv
 echo "== test_pgvector =="; .venv-ai/bin/python ai-service/test_pgvector.py || fail test_pgvector
 echo "== eval_10 =="; .venv-ai/bin/python ai-service/eval_10.py || fail eval_10
 echo "== eval_unseen =="; .venv-ai/bin/python ai-service/eval_unseen.py || fail eval_unseen

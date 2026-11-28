@@ -19,6 +19,8 @@ _tmp = tempfile.mkdtemp(prefix="microlens-test-diagnose-")
 os.environ["MICROLENS_TRACE_DB"] = os.path.join(_tmp, "traces.db")
 os.environ["MICROLENS_SPAN_LOG"] = os.path.join(_tmp, "spans.jsonl")
 
+# Tests must not pick up a real key from a developer's .env file.
+os.environ["MICROLENS_NO_DOTENV"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fastapi.testclient import TestClient
@@ -85,7 +87,10 @@ def main():
     d = diagnose({"trace_id": "trace-none-1"})
     assert d["failing_service"] is None and d["confidence"] == 0.2, d
     assert d["evidence_source"] == "none", d
-    print("OK trace-none-1: no service named, confidence 0.2, evidence_source none")
+    # Unknown trace must not cite unrelated incidents.
+    assert d["retrieved_incident_ids"] == [], d
+    assert d["retrieval_source"] == "none", d
+    print("OK trace-none-1: no service named, confidence 0.2, evidence_source none, retrieved_incident_ids []")
 
     print("All Week 2 checkpoint tests passed.")
 

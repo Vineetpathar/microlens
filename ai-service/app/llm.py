@@ -18,9 +18,10 @@ structured JSON. Two guardrails keep the anti-hallucination story:
 
 Get a free key at Google AI Studio (https://aistudio.google.com) --
 the user already has Google AI Pro, so this is the obvious first
-provider, but no key is stored anywhere in this repo: export it per
-shell (``export GEMINI_API_KEY=...``). Nothing in this project
-auto-loads a .env file, so exporting is the way keys get in.
+provider, but no key is stored anywhere in this repo: copy
+``.env.example`` to ``.env`` and set the key there (the AI service
+loads ``.env`` on startup, see ``app/dotenv.py``), or export it per
+shell (``export GEMINI_API_KEY=...``) — exported variables win.
 """
 
 from __future__ import annotations
